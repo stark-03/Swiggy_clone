@@ -2,13 +2,845 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Governance | Swiggy</title>
+    <meta name="description" content="Governance - board members and committee composition at Swiggy." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <style>
+        /* ============ BASE ============ */
+        
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        :root {
+            --orange: #fc8019;
+            --orange-dark: #e56f0c;
+            --ink: #02060c;
+            --grey: #686b78;
+            --cream: #f7e6bb;
+            --line: #e9e9ed;
+        }
+        
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            color: var(--ink);
+            background: linear-gradient(180deg, #ffffff 0%, #fffaf3 40%, #ffffff 100%);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        img,
+        svg {
+            display: block;
+        }
+        /* ============ HEADER ============ */
+        
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: #fff;
+            border-bottom: 1px solid var(--line);
+        }
+        
+        .header-inner {
+            position: relative;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+        
+        .brand-mark {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--orange);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .brand-mark svg {
+            width: 28px;
+            height: 28px;
+        }
+        
+        .brand-name {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--orange);
+            letter-spacing: -0.5px;
+        }
+        
+        .main-nav {
+            margin-left: auto;
+            padding-left: 28px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .nav-item {
+            position: relative;
+        }
+        
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 0;
+            font-family: inherit;
+            font-size: 14.5px;
+            font-weight: 500;
+            color: #3d4152;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        
+        .nav-link:hover {
+            color: var(--orange);
+        }
+        
+        .nav-item.is-active .nav-link {
+            color: var(--orange);
+            font-weight: 600;
+        }
+        
+        .nav-item.is-active::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 2px;
+            height: 3px;
+            background: var(--orange);
+            border-radius: 2px;
+        }
+        
+        .caret {
+            width: 11px;
+            height: 11px;
+            fill: currentColor;
+        }
+        
+        .dropdown {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 50%;
+            transform: translateX(-50%) translateY(6px);
+            min-width: 215px;
+            padding: 8px;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            box-shadow: 0 14px 34px rgba(0, 0, 0, .12);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity .18s ease, transform .18s ease, visibility .18s;
+        }
+        
+        .nav-item:hover .dropdown,
+        .nav-item:focus-within .dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+        
+        .dropdown a {
+            display: block;
+            padding: 9px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #3d4152;
+            text-decoration: none;
+        }
+        
+        .dropdown a:hover {
+            background: #fff3e8;
+            color: var(--orange);
+        }
+        
+        .nav-toggle {
+            display: none;
+            margin-left: auto;
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: #fff;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .nav-toggle svg {
+            width: 20px;
+            height: 20px;
+            fill: #3d4152;
+        }
+        /* ============ PAGE HEADING ============ */
+        
+        .wrap {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        .page-head {
+            padding: 54px 24px 0;
+            text-align: center;
+        }
+        
+        .page-title {
+            font-size: clamp(34px, 5vw, 54px);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        .page-sub {
+            margin-top: 10px;
+            font-size: 17px;
+            color: var(--grey);
+        }
+        
+        .section-title {
+            margin: 60px 0 8px;
+            font-size: 27px;
+            font-weight: 700;
+            text-align: center;
+        }
+        
+        .section-note {
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 14px;
+            color: var(--grey);
+        }
+        /* ============ BOARD MEMBER CARDS ============ */
+        
+        .board-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 22px;
+        }
+        
+        .member {
+            display: flex;
+            flex-direction: column;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 26px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+        }
+        
+        .member:hover {
+            transform: translateY(-5px);
+            border-color: #ffd7ac;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, .10);
+        }
+        
+        .member:focus-visible {
+            outline: 3px solid #ffbe86;
+            outline-offset: 3px;
+        }
+        
+        .avatar {
+            position: relative;
+            overflow: hidden;
+            width: 84px;
+            height: 84px;
+            margin: 0 auto 14px;
+            border-radius: 50%;
+            background: var(--cream);
+            color: var(--orange-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        
+        .avatar img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .member-name {
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.35;
+        }
+        
+        .member-role {
+            margin-top: 6px;
+            font-size: 13px;
+            color: var(--grey);
+            line-height: 1.5;
+        }
+        
+        .member-more {
+            margin-top: auto;
+            padding-top: 12px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--orange);
+        }
+        /* ============ COMMITTEES ============ */
+        
+        .committee-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .committee {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-left: 4px solid var(--orange);
+            border-radius: 14px;
+            padding: 22px 24px;
+        }
+        
+        .committee h3 {
+            font-size: 17px;
+            font-weight: 700;
+        }
+        
+        .role-label {
+            margin-top: 16px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: #a3a6ad;
+        }
+        
+        .chair {
+            margin-top: 5px;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--orange-dark);
+        }
+        
+        .member-list {
+            margin-top: 5px;
+            list-style: none;
+        }
+        
+        .member-list li {
+            font-size: 14.5px;
+            color: #3d4152;
+            padding: 3px 0 3px 16px;
+            position: relative;
+        }
+        
+        .member-list li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 12px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #ffcda1;
+        }
+        /* ============ MODAL ============ */
+        
+        .modal {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(2, 6, 12, .55);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity .25s ease, visibility .25s;
+        }
+        
+        .modal.is-open {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-box {
+            position: relative;
+            width: 100%;
+            max-width: 560px;
+            max-height: 85vh;
+            overflow-y: auto;
+            background: #fff;
+            border-radius: 18px;
+            padding: 34px 30px 30px;
+            text-align: center;
+            transform: translateY(18px) scale(.97);
+            transition: transform .25s ease;
+        }
+        
+        .modal.is-open .modal-box {
+            transform: translateY(0) scale(1);
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 34px;
+            height: 34px;
+            border: 0;
+            border-radius: 50%;
+            background: #f2f2f5;
+            color: #3d4152;
+            font-size: 18px;
+            line-height: 1;
+            cursor: pointer;
+        }
+        
+        .modal-close:hover {
+            background: var(--orange);
+            color: #fff;
+        }
+        
+        .modal-box .avatar {
+            width: 96px;
+            height: 96px;
+            font-size: 30px;
+        }
+        
+        .modal-name {
+            font-size: 21px;
+            font-weight: 700;
+        }
+        
+        .modal-role {
+            margin-top: 5px;
+            font-size: 14px;
+            color: var(--orange);
+            font-weight: 600;
+        }
+        
+        .modal-bio {
+            margin-top: 16px;
+            font-size: 14.5px;
+            line-height: 1.75;
+            color: var(--grey);
+            text-align: left;
+        }
+        /* ============ FOOTER ============ */
+        
+        .site-footer {
+            margin-top: 70px;
+            border-top: 1px solid var(--line);
+            padding: 26px 24px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--grey);
+        }
+        /* ============ RESPONSIVE ============ */
+        
+        @media (max-width: 1150px) {
+            .nav-toggle {
+                display: flex;
+            }
+            .main-nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0;
+                padding: 8px 24px 18px;
+                background: #fff;
+                border-bottom: 1px solid var(--line);
+                box-shadow: 0 12px 24px rgba(0, 0, 0, .08);
+            }
+            .main-nav.is-open {
+                display: flex;
+            }
+            .nav-item {
+                width: 100%;
+            }
+            .nav-link {
+                padding: 12px 0;
+                width: 100%;
+            }
+            .nav-item.is-active::after {
+                display: none;
+            }
+            .dropdown,
+            .caret {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .page-head {
+                padding: 40px 16px 0;
+            }
+            .wrap {
+                padding: 0 16px;
+            }
+            .section-title {
+                margin-top: 44px;
+                font-size: 22px;
+            }
+            .board-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 14px;
+            }
+            .member {
+                padding: 20px 12px;
+            }
+            .avatar {
+                width: 66px;
+                height: 66px;
+                font-size: 21px;
+            }
+            .member-name {
+                font-size: 14px;
+            }
+            .member-role {
+                font-size: 12px;
+            }
+            .modal-box {
+                padding: 30px 20px 24px;
+            }
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-</body>
+    <!-- ===================== HEADER ===================== -->
+    <header class="site-header">
+        <div class="header-inner">
 
-</html>
+            <a class="brand" href="#">
+                <span class="brand-mark">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path fill="#ffffff" d="M16 2.6c-5.1 0-9.2 4-9.2 8.9 0 6 7.1 14.3 8.5 15.9.4.4 1 .4 1.4 0 1.4-1.6 8.5-9.9 8.5-15.9 0-4.9-4.1-8.9-9.2-8.9z"/>
+          <text x="16" y="16.5" text-anchor="middle" dominant-baseline="middle"
+                font-family="Poppins, Arial, sans-serif" font-size="14" font-weight="700" fill="#fc8019">S</text>
+        </svg>
+      </span>
+                <span class="brand-name">Swiggy</span>
+            </a>
+
+            <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+    </button>
+
+            <nav class="main-nav" id="mainNav">
+                <div class="nav-item"><a class="nav-link" href="#">About Swiggy</a></div>
+                <div class="nav-item"><a class="nav-link" href="#">Our Businesses</a></div>
+                <div class="nav-item"><a class="nav-link" href="#">Delivering For Everyone</a></div>
+                <div class="nav-item"><a class="nav-link" href="newsroom.html">Newsroom</a></div>
+
+                <div class="nav-item is-active">
+                    <a class="nav-link" href="governance.html">Governance
+          <svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg>
+        </a>
+                    <div class="dropdown">
+                        <a href="#board">Board Members</a>
+                        <a href="#committees">Committee Composition</a>
+                        <a href="#">Disclosures under SEBI LODR</a>
+                        <a href="#">Corporate Announcements</a>
+                    </div>
+                </div>
+
+                <div class="nav-item">
+                    <a class="nav-link" href="#">Investor Relations
+          <svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg>
+        </a>
+                    <div class="dropdown">
+                        <a href="#">Financial Results</a>
+                        <a href="#">Reports and Publications</a>
+                        <a href="#">Analyst Coverage</a>
+                    </div>
+                </div>
+
+                <div class="nav-item">
+                    <a class="nav-link" href="#">Sustainability
+          <svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg>
+        </a>
+                    <div class="dropdown">
+                        <a href="#">Climate</a>
+                        <a href="#">Community</a>
+                        <a href="#">Conscience</a>
+                    </div>
+                </div>
+
+                <div class="nav-item"><a class="nav-link" href="#">Contact Us</a></div>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- ===================== PAGE ===================== -->
+    <main>
+        <div class="page-head">
+            <h1 class="page-title">GOVERNANCE</h1>
+            <p class="page-sub">How Swiggy is governed - our Board and its committees</p>
+        </div>
+
+        <div class="wrap">
+            <h2 class="section-title" id="board">Board Members</h2>
+            <p class="section-note">Click on any member to read their profile</p>
+            <div class="board-grid" id="boardGrid"></div>
+
+            <h2 class="section-title" id="committees">Committee Composition</h2>
+            <p class="section-note">Board committees and their members</p>
+            <div class="committee-grid" id="committeeGrid"></div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        © 2026 Swiggy Limited — Governance page (student clone project)
+    </footer>
+
+    <!-- ===================== MODAL ===================== -->
+    <div class="modal" id="modal">
+        <div class="modal-box">
+            <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+            <div class="avatar" id="modalAvatar"></div>
+            <div class="modal-name" id="modalName"></div>
+            <div class="modal-role" id="modalRole"></div>
+            <p class="modal-bio" id="modalBio"></p>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           1. BOARD MEMBER DATA
+           ========================================================= */
+        const board = [{
+            name: "Anand Kripalu",
+            photo: "https://www.swiggy.com/corporate/wp-content/uploads/2024/10/management-member-1.webp",
+            role: "Chairman, Independent Director",
+            bio: "On the Board since December 2023. He is the Managing Director and Global CEO of EPL Limited, and was earlier with United Spirits (Diageo India), Cadbury Schweppes Asia Pacific and Hindustan Lever. He studied at IIT Madras and IIM Calcutta."
+        }, {
+            name: "Sriharsha Majety",
+            photo: "https://www.swiggy.com/corporate/wp-content/uploads/2024/10/management-member-9.webp",
+            role: "Managing Director and Group CEO",
+            bio: "Co-founder of Swiggy and its Managing Director and Group Chief Executive Officer. He studied at BITS Pilani and IIM Calcutta, and was named Entrepreneur of the Year at The Economic Times Awards for Corporate Excellence in 2019."
+        }, {
+            name: "Nandan Reddy",
+            photo: "https://www.swiggy.com/corporate/wp-content/uploads/2024/10/management-member-10.webp",
+            role: "Whole-time Director and Head of Innovation",
+            bio: "Co-founder of Swiggy, serving as Whole-time Director and Head of Innovation. He holds a master's degree in science from BITS Pilani and earlier worked as a business consulting associate at Intellecap."
+        }, {
+            name: "Shailesh Vishnubhai Haribhakti",
+            photo: "https://www.swiggy.com/corporate/wp-content/uploads/2024/10/management-member-2.webp",
+            role: "Independent Director",
+            bio: "On the Board since January 2023. He is a Chartered Accountant, a certified internal auditor and a certified financial planner, and has served on the boards of Blue Star, L&T Finance Holdings, Raymond, Ambuja Cements and Torrent Pharmaceuticals."
+        }, {
+            name: "Suparna Mitra",
+            photo: "https://www.swiggy.com/corporate/wp-content/uploads/2024/10/management-member-3.webp",
+            role: "Independent Director",
+            bio: "On the Board since April 2024. She is the CEO of the watches and wearables division at Titan Company and serves on the Board of Governors of IIM Kozhikode. She studied at Jadavpur University and IIM Calcutta."
+        }, {
+            name: "Faraz Khalid",
+            photo: "https://www.swiggy.com/corporate/wp-content/uploads/2025/07/Image-1.png",
+            role: "Independent Director",
+            bio: "CEO of noon, a leading consumer commerce platform in the Middle East that spans ecommerce, quick commerce and food delivery. He earlier co-founded the fashion platform Namshi."
+        }, {
+            name: "Roger Clark Rabalais",
+            photo: "https://www.swiggy.com/corporate/wp-content/uploads/2024/10/management-member-5.webp",
+            role: "Nominee Director (Non-Executive)",
+            bio: "On the Board since December 2023. He has been with Prosus Services B.V. for over ten years. He holds a bachelor's degree in economics from the University of Texas and a master's in economics from Harvard University."
+        }, {
+            name: "Renan De Castro Alves Pinto",
+            photo: "https://www.swiggy.com/corporate/wp-content/uploads/2024/10/management-member-08.png",
+            role: "Director (Non-Executive, Non-Independent)",
+            bio: "A corporate finance and technology executive with over 20 years of experience across Latin America, North America, Europe and Asia. He is currently Group CFO of Despegar, part of the Prosus Group."
+        }, {
+            name: "Ashutosh Sharma",
+            photo: "https://www.swiggy.com/corporate/wp-content/uploads/2024/10/management-member-6.webp",
+            role: "Nominee Director (Non-Executive)",
+            bio: "On the Board since June 2017. He is an Investment Partner (Growth+) at MIH Internet India and was earlier with Norwest Venture Partners and Qualcomm India. He studied at Banaras Hindu University and Chicago Booth."
+        }];
+
+        /* =========================================================
+           2. COMMITTEE DATA
+           ========================================================= */
+        const committees = [{
+            name: "Audit Committee",
+            chair: "Mr. Shailesh Vishnubhai Haribhakti",
+            members: ["Mr. Anand Kripalu", "Mr. Renan De Castro Alves Pinto", "Ms. Suparna Mitra"]
+        }, {
+            name: "Nomination and Remuneration Committee",
+            chair: "Ms. Suparna Mitra",
+            members: ["Mr. Anand Kripalu", "Mr. Ashutosh Sharma"]
+        }, {
+            name: "Stakeholder Relationship Committee",
+            chair: "Ms. Suparna Mitra",
+            members: ["Mr. Anand Kripalu", "Mr. Ashutosh Sharma"]
+        }, {
+            name: "CSR and Sustainability Committee",
+            chair: "Mr. Sriharsha Majety",
+            members: ["Mr. Anand Kripalu", "Ms. Suparna Mitra"]
+        }, {
+            name: "Risk Management Committee",
+            chair: "Mr. Sriharsha Majety",
+            members: ["Mr. Shailesh Vishnubhai Haribhakti", "Mr. Faraz Khalid"]
+        }];
+
+        /* =========================================================
+           3. PAGE ELEMENTS
+           ========================================================= */
+        const boardGrid = document.getElementById('boardGrid');
+        const committeeGrid = document.getElementById('committeeGrid');
+        const modal = document.getElementById('modal');
+        const modalClose = document.getElementById('modalClose');
+        const modalAvatar = document.getElementById('modalAvatar');
+        const modalName = document.getElementById('modalName');
+        const modalRole = document.getElementById('modalRole');
+        const modalBio = document.getElementById('modalBio');
+        const navToggle = document.getElementById('navToggle');
+        const mainNav = document.getElementById('mainNav');
+
+        /* take the first letter of the first two words: "Anand Kripalu" -> "AK" */
+        function initials(name) {
+            const parts = name.split(' ');
+            return (parts[0].charAt(0) + (parts[1] ? parts[1].charAt(0) : '')).toUpperCase();
+        }
+
+        /* photo on top, initials behind it as a backup if the photo fails */
+        function avatarInner(person) {
+            return '<span class="avatar-initials">' + initials(person.name) + '</span>' +
+                (person.photo ?
+                    '<img src="' + person.photo + '" alt="' + person.name + '" loading="lazy" onerror="this.remove()">' :
+                    '');
+        }
+
+        /* =========================================================
+           4. BUILD THE BOARD MEMBER CARDS
+           ========================================================= */
+        function buildBoard() {
+            board.forEach(function(person) {
+                const card = document.createElement('div');
+                card.className = 'member';
+                card.setAttribute('tabindex', '0');
+                card.innerHTML =
+                    '<div class="avatar">' + avatarInner(person) + '</div>' +
+                    '<div class="member-name">' + person.name + '</div>' +
+                    '<div class="member-role">' + person.role + '</div>' +
+                    '<span class="member-more">View profile</span>';
+
+                card.addEventListener('click', function() {
+                    openModal(person);
+                });
+                card.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openModal(person);
+                    }
+                });
+
+                boardGrid.appendChild(card);
+            });
+        }
+
+        /* =========================================================
+           5. BUILD THE COMMITTEE CARDS
+           ========================================================= */
+        function buildCommittees() {
+            committees.forEach(function(c) {
+                let list = '';
+                c.members.forEach(function(m) {
+                    list += '<li>' + m + '</li>';
+                });
+
+                const box = document.createElement('div');
+                box.className = 'committee';
+                box.innerHTML =
+                    '<h3>' + c.name + '</h3>' +
+                    '<div class="role-label">Chairperson</div>' +
+                    '<div class="chair">' + c.chair + '</div>' +
+                    '<div class="role-label">Members</div>' +
+                    '<ul class="member-list">' + list + '</ul>';
+
+                committeeGrid.appendChild(box);
+            });
+        }
+
+        /* =========================================================
+           6. MODAL (POP-UP PROFILE)
+           ========================================================= */
+        function openModal(person) {
+            modalAvatar.innerHTML = avatarInner(person);
+            modalName.textContent = person.name;
+            modalRole.textContent = person.role;
+            modalBio.textContent = person.bio;
+            modal.classList.add('is-open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.remove('is-open');
+            document.body.style.overflow = '';
+        }
+
+        modalClose.addEventListener('click', closeModal);
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        /* =========================================================
+           7. MOBILE MENU
+           ========================================================= */
+        navToggle.addEventListener('click', function() {
+            const open = mainNav.classList.toggle('is-open');
+            navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+
+        /* =========================================================
+           8. START
+           ========================================================= */
+        buildBoard();
+        buildCommittees();
+    </script>
