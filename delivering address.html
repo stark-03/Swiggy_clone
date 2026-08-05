@@ -3,11 +3,120 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Swiggy - Delivering for Everyone</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
-  <h1>
-    hello world
-  </h1>  
+<body class="bg-gray-100">
+
+    <!-- Header -->
+    <header class="bg-orange-500 text-white py-6 shadow-md">
+        <div class="max-w-6xl mx-auto px-6">
+            <h1 class="text-4xl font-bold">Swiggy</h1>
+            <p class="text-lg">Delivering for Everyone</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex gap-8">
+            <a href="#membership" class="hover:text-orange-500 font-semibold">Membership</a>
+            <a href="#card" class="hover:text-orange-500 font-semibold">Credit Card</a>
+            <a href="#restaurant" class="hover:text-orange-500 font-semibold">Restaurant Partner</a>
+            <a href="#delivery" class="hover:text-orange-500 font-semibold">Delivery Partner</a>
+            <a href="#contact" class="hover:text-orange-500 font-semibold">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Main -->
+    <main class="max-w-6xl mx-auto px-6 py-8">
+
+        <!-- Membership -->
+        <section id="membership" class="bg-white rounded-lg shadow p-6 mb-6">
+            <h2 class="text-2xl font-bold text-orange-500 mb-3">
+                Swiggy One Membership
+            </h2>
+
+            <p class="mb-4">
+                Enjoy free deliveries, exclusive discounts, and exciting offers.
+            </p>
+
+            <ul class="list-disc ml-6 space-y-2">
+                <li>Free Delivery</li>
+                <li>Exclusive Discounts</li>
+                <li>Special Partner Offers</li>
+            </ul>
+
+            <button class="mt-5 bg-orange-500 text-white px-5 py-2 rounded hover:bg-orange-600">
+                Join Now
+            </button>
+        </section>
+
+        <!-- Credit Card -->
+        <section id="card" class="bg-white rounded-lg shadow p-6 mb-6">
+            <h2 class="text-2xl font-bold text-orange-500 mb-3">
+                Swiggy HDFC Bank Credit Card
+            </h2>
+
+            <article class="bg-orange-100 p-4 rounded">
+                Earn cashback and rewards every time you order food using the
+                Swiggy HDFC Bank Credit Card.
+            </article>
+        </section>
+
+        <!-- Restaurant Partner -->
+        <section id="restaurant" class="bg-white rounded-lg shadow p-6 mb-6">
+            <h2 class="text-2xl font-bold text-orange-500 mb-3">
+                Become a Restaurant Partner
+            </h2>
+
+            <ol class="list-decimal ml-6 space-y-2">
+                <li>Register your restaurant.</li>
+                <li>Upload your menu.</li>
+                <li>Receive online orders.</li>
+                <li>Grow your business.</li>
+            </ol>
+        </section>
+
+        <!-- Delivery Partner -->
+        <section id="delivery" class="bg-white rounded-lg shadow p-6 mb-6">
+            <h2 class="text-2xl font-bold text-orange-500 mb-3">
+                Ride with Swiggy
+            </h2>
+
+            <ul class="list-disc ml-6 space-y-2">
+                <li>Flexible Working Hours</li>
+                <li>Weekly Payments</li>
+                <li>Performance Bonuses</li>
+                <li>Insurance Benefits</li>
+            </ul>
+        </section>
+
+        <!-- Aside -->
+        <aside class="bg-yellow-100 border-l-4 border-orange-500 p-6 rounded mb-6">
+            <h2 class="text-xl font-bold mb-2">Why Choose Swiggy?</h2>
+
+            <p>
+                Swiggy connects customers with restaurants and grocery stores,
+                offering fast delivery, great discounts, and reliable service.
+            </p>
+        </aside>
+
+        <!-- Contact -->
+        <section id="contact" class="bg-white rounded-lg shadow p-6">
+            <h2 class="text-2xl font-bold text-orange-500 mb-3">Contact</h2>
+
+            <p><strong>Email:</strong> support@swiggy.in</p>
+            <p><strong>Location:</strong> Bengaluru, Karnataka, India</p>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white text-center py-4 mt-8">
+        <p>&copy; 2026 Swiggy Clone. All Rights Reserved.</p>
+    </footer>
+
 </body>
 </html>
